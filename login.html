@@ -1,96 +1,87 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-    <head>
-          <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <meta http-equiv="pragma" content="no-cache">
-                <meta http-equiv="expires" content="-1">
-                  <title>اليوسفي نت - تسجيل الدخول</title>
-                    <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>اليوسفي نت — تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-card">
+    <header class="brand-header">
+      <div class="brand-icon">📡</div>
+      <h1>اليوسفي نت</h1>
+      <p class="subtitle">إنترنت فائق السرعة واستقرار دائم</p>
+    </header>
 
-          <!-- نموذج مخفي لدعم تشفير CHAP في الميكروتك -->
-          $(if chap-id)
-          <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
-                <input type="hidden" name="username">
-                <input type="hidden" name="password">
-                <input type="hidden" name="dst" value="$(link-orig)">
-                <input type="hidden" name="popup" value="true">
-          </form>
-          <script src="md5.js"></script>
-          $(endif)
-        
-          <main class="container">
-                <!-- رأس الصفحة -->
-                <header class="header">
-                          <div class="logo-circle">📡</div>
-                              <h1>اليوسفي نت</h1>
-                                  <p class="subtitle">إنترنت فائق السرعة واستقرار دائم</p>
-                </header>
-            
-                <!-- شريط الإعلانات -->
-                <div class="ticker">
-                          <span>أهلاً بكم في شبكة اليوسفي نت • كروت متنوعة وأسعار مناسبة للجميع</span>
-                </div>
-            
-                <!-- رسالة الخطأ من الميكروتك -->
-                $(if error)
-                <div class="error-box" id="errorBox">
-                          ⚠️ $(error)
-                </div>
-                $(endif)
-            
-                <!-- نموذج إدخال الكرت -->
-                <form name="login" action="$(link-login-only)" method="post" onsubmit="return handleLogin(event)">
-                          <input type="hidden" name="dst" value="$(link-orig)">
-                              <input type="hidden" name="popup" value="true">
-                            
-                                  <div class="input-group">
-                                            <label for="username">أدخل رقم الكرت</label>
-                                                <input 
-                                                      type="text" 
-                                                              id="username" 
-                                                                      name="username" 
-                                                                              placeholder="اكتب رقم الكرت هنا..." 
-                                                                                      autocomplete="off" 
-                                                                                              required>
-                                                                                                    <input type="hidden" id="password" name="password">
-                                  </div>
-                                
-                                      <div class="options-row">
-                                                <label class="remember">
-                                                              <input type="checkbox" id="rememberCard" checked>
-                                                                      <span>حفظ رقم الكرت</span>
-                                                </label>
-                                            </div>
-                                        
-                                              <button type="submit" class="btn-primary">تسجيل الدخول</button>
-                                        </form>
-                                    
-                                        <!-- أزرار الخدمات السريعة -->
-                                        <div class="quick-actions">
-                                                  <button type="button" class="btn-secondary" onclick="togglePackages()">💳 أسعار الكروت</button>
-                                                      <a href="https://wa.me/967700000000" target="_blank" class="btn-secondary">💬 واتساب الدعم</a>
-                                        </div>
-                                    
-                                        <!-- قسم الباقات (مخفي افتراضياً) -->
-                                        <section class="packages-box" id="packagesBox" style="display:none;">
-                                                  <h3>باقات وكروت اليوسفي نت</h3>
-                                                      <ul>
-                                                                <li><span>كرت 100 ريال</span><strong>500 ميجا • يومين</strong></li>
-                                                                    <li><span>كرت 200 ريال</span><strong>1.2 جيجا • 4 أيام</strong></li>
-                                                                        <li><span>كرت 500 ريال</span><strong>3.5 جيجا • أسبوع</strong></li>
-                                                      </ul>
-                                                    </section>
-                                                
-                                                    <!-- تذييل الصفحة -->
-                                                    <footer class="footer">
-                                                              <p>جميع الحقوق محفوظة © شبكة اليوسفي نت</p>
-                                                    </footer>
-                                                </main>
-                                            
-                                              <script src="script.js"></script>
-                                            </body>
-                                        </html>
-                                    -->-->-->-->-->-->-->-->
+    <div class="welcome-box">
+      أهلاً بكم في شبكة اليوسفي نت • كروت متنوعة وأسعار مناسبة للجميع
+    </div>
+
+    $(if error)
+      <div class="error-box">⚠️ $(error)</div>
+    $(endif)
+
+    <form name="login" action="$(link-login-only)" method="post" onsubmit="return handleCardLogin()">
+      <input type="hidden" name="dst" value="$(link-orig)">
+      <input type="hidden" name="popup" value="true">
+      <input type="hidden" name="password" id="hiddenPassword" value="">
+
+      <div class="input-group">
+        <label for="cardInput">أدخل رقم الكرت</label>
+        <input
+          type="text"
+          id="cardInput"
+          name="username"
+          placeholder="اكتب رقم الكرت هنا..."
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="options-row">
+        <label class="remember-label">
+          <input type="checkbox" id="rememberCard" checked>
+          <span>حفظ رقم الكرت</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary">تسجيل الدخول</button>
+    </form>
+
+    <!-- أزرار الخدمات السريعة -->
+    <div class="quick-actions">
+      <button type="button" class="btn-secondary" onclick="togglePackages()">💳 أسعار الكروت</button>
+      <a href="https://wa.me/967739806040" target="_blank" class="btn-secondary">💬 واتساب الدعم</a>
+    </div>
+
+    <!-- قسم الباقات (مخفي افتراضياً) -->
+    <section class="packages-box" id="packagesBox" style="display:none;">
+      <h3>باقات وكروت اليوسفي نت</h3>
+
+      <p class="pkg-group-title">كروت سريعة</p>
+      <ul>
+        <li><span>900 ميجا</span><strong>200</strong></li>
+        <li><span>1.75 جيجا</span><strong>300</strong></li>
+        <li><span>2 جيجا</span><strong>500</strong></li>
+      </ul>
+
+      <p class="pkg-group-title">باقات كبيرة</p>
+      <ul>
+        <li><span>4 جيجا</span><strong>1000</strong></li>
+        <li><span>8 جيجا</span><strong>2000</strong></li>
+        <li><span>12 جيجا</span><strong>3000</strong></li>
+        <li><span>20 جيجا</span><strong>5000</strong></li>
+      </ul>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+      <p>جميع الحقوق محفوظة © شبكة اليوسفي نت</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
