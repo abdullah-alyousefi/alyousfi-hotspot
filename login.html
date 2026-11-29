@@ -50,11 +50,38 @@
       <button type="submit" class="btn-primary">تسجيل الدخول</button>
     </form>
 
-    <!-- أزرار الخدمات السريعة -->
+        <!-- أزرار الخدمات السريعة -->
     <div class="quick-actions">
       <button type="button" class="btn-secondary" onclick="togglePackages()">💳 أسعار الكروت</button>
+      <button type="button" class="btn-secondary" onclick="togglePointsSection()">⭐ قسم النقاط</button>
       <a href="https://wa.me/967739806040" target="_blank" class="btn-secondary">💬 واتساب الدعم</a>
     </div>
+
+    <!-- قسم النقاط -->
+    <section class="points-section" id="pointsSection" style="display:none;">
+      <div id="pointsNotice" class="points-notice" style="display:none;"></div>
+
+      <!-- حالة غير المسجل -->
+      <div id="notRegisteredView">
+        <p class="points-status-text">أنت لست مسجلاً في قسم النقاط</p>
+        <button type="button" class="btn-primary" onclick="openLoginForm()">اضغط للتسجيل</button>
+      </div>
+
+      <!-- نموذج تسجيل دخول من لديه حساب -->
+      <div id="existingUserView" style="display:none;">
+        <h4>تسجيل الدخول إلى قسم النقاط</h4>
+        <div class="input-group">
+          <label for="loginName">الاسم</label>
+          <input type="text" id="loginName" placeholder="أدخل اسمك">
+        </div>
+        <div class="input-group">
+          <label for="loginPhone">رقم الجوال</label>
+          <input type="tel" id="loginPhone" placeholder="أدخل رقم الجوال">
+        </div>
+        <button type="button" class="btn-primary" onclick="sendOtpCode()">متابعة</button>
+        <button type="button" class="btn-link" onclick="showNewAccountView()">ليس لدي حساب</button>
+      </div>
+
 
     <!-- قسم الباقات (مخفي افتراضياً) -->
     <section class="packages-box" id="packagesBox" style="display:none;">
