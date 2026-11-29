@@ -215,5 +215,162 @@
                                                                                                                                                                                                                                                                 margin-top: 20px;
                                                                                                                                                                                                                                                                   font-size: 11.5px;
                                                                                                                                                                                                                                                                     color: #94a3b8;
-                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                         }    
+/* ===== قسم النقاط والخدمات المتقدمة ===== */
+.points-section {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 192, 203, 0.22);
+}
+
+.points-status-text,
+.otp-info,
+.points-info-msg {
+  text-align: center;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.points-section h4 {
+  margin: 0 0 12px;
+  text-align: center;
+  color: #ffc0cb;
+  font-size: 16px;
+}
+
+.btn-link {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background: transparent;
+  color: #ffc0cb;
+  border: 1px dashed rgba(255, 192, 203, 0.45);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.points-balance-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+
+.debt-badge {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  font-size: 12px;
+}
+
+.points-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.points-tab-panel {
+  padding-top: 6px;
+}
+
+.tier-action-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 8px;
+}
+
+.tier-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13.5px;
+}
+
+.tier-row strong {
+  color: #ffc0cb;
+  font-size: 12.5px;
+}
+
+.tier-action-card .btn-primary {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.issued-card-box,
+.wallet-card-item {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 192, 203, 0.35);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.card-code-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.btn-copy {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #ffc0cb;
+  color: #0b132b;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+
+.points-notice {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.notice-success {
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid #22c55e;
+  color: #86efac;
+}
+
+.notice-error {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+.notice-info {
+  background: rgba(255, 192, 203, 0.14);
+  border: 1px solid rgba(255, 192, 203, 0.4);
+  color: #ffe4e9;
+}
