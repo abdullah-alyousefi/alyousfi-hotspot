@@ -81,6 +81,139 @@
         <button type="button" class="btn-primary" onclick="sendOtpCode()">متابعة</button>
         <button type="button" class="btn-link" onclick="showNewAccountView()">ليس لدي حساب</button>
       </div>
+            <!-- نموذج إنشاء حساب جديد (4 خانات) -->
+      <div id="newAccountView" style="display:none;">
+        <h4>إنشاء حساب جديد في قسم النقاط</h4>
+        <div class="input-group">
+          <label for="regName">الاسم</label>
+          <input type="text" id="regName" placeholder="أدخل اسمك الكامل">
+        </div>
+        <div class="input-group">
+          <label for="regPhone">رقم الجوال</label>
+          <input type="tel" id="regPhone" placeholder="أدخل رقم الجوال">
+        </div>
+        <div class="input-group">
+          <label for="regPass">كلمة المرور</label>
+          <input type="password" id="regPass" placeholder="اكتب كلمة المرور">
+        </div>
+        <div class="input-group">
+          <label for="regPassConfirm">تأكيد كلمة المرور</label>
+          <input type="password" id="regPassConfirm" placeholder="أعد كتابة كلمة المرور">
+        </div>
+        <button type="button" class="btn-primary" onclick="sendOtpCode(true)">متابعة</button>
+        <button type="button" class="btn-link" onclick="openLoginForm()">لدي حساب بالفعل</button>
+      </div>
+
+      <!-- شاشة إدخال رمز التحقق -->
+      <div id="otpView" style="display:none;">
+        <p class="otp-info">لقد قمنا بإرسال إليك رمز، تفقد قسم الرسائل النصية أو واتساب</p>
+        <div class="input-group">
+          <label for="otpInput">أدخل رمز التحقق</label>
+          <input type="text" id="otpInput" placeholder="أدخل الرمز هنا...">
+        </div>
+        <button type="button" class="btn-primary" onclick="verifyOtpCode()">تأكيد الرمز</button>
+      </div>
+
+      <!-- لوحة النقاط والأقسام الأربعة بعد التفعيل -->
+      <div id="pointsDashboard" style="display:none;">
+        <div class="points-balance-bar">
+          <span>نقاطك الحالية: <strong id="userPointsBalance">0</strong> نقطة</span>
+          <span id="userDebtBadge" class="debt-badge" style="display:none;">دين سلف: <strong id="userDebtAmount">0</strong></span>
+        </div>
+
+        <div class="points-tabs">
+          <button type="button" class="btn-secondary" onclick="openPointsTab('collect')">➕ تجميع نقاط</button>
+          <button type="button" class="btn-secondary" onclick="openPointsTab('loan')">🤝 سلفني</button>
+          <button type="button" class="btn-secondary" onclick="openPointsTab('redeem')">🎁 استبدال كروت</button>
+          <button type="button" class="btn-secondary" onclick="openPointsTab('wallet')">👛 الكروت المحفظة</button>
+        </div>
+
+        <!-- 1. تجميع نقاط -->
+        <div id="tab-collect" class="points-tab-panel" style="display:none;">
+          <h4>تجميع نقاط</h4>
+          <div class="input-group">
+            <label for="collectCardCode">أدخل رقم الكرت</label>
+            <input type="text" id="collectCardCode" placeholder="اكتب رقم الكرت المشحون...">
+          </div>
+          <div class="input-group">
+            <label for="collectCardTier">اختر فئة الكرت</label>
+            <select id="collectCardTier">
+              <option value="200">فئة 200 (10 نقاط)</option>
+              <option value="300">فئة 300 (20 نقطة)</option>
+              <option value="500">فئة 500 (30 نقطة)</option>
+              <option value="1000">فئة 1000 (40 نقطة)</option>
+              <option value="2000">فئة 2000 (50 نقطة)</option>
+              <option value="3000">فئة 3000 (60 نقطة)</option>
+              <option value="5000">فئة 5000 (70 نقطة)</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" onclick="collectPointsFromCard()">احتساب النقاط</button>
+        </div>
+
+        <!-- 2. سلفني -->
+        <div id="tab-loan" class="points-tab-panel" style="display:none;">
+          <h4>سلفني كرت</h4>
+          <div id="loanStatusMessage" class="points-info-msg"></div>
+          <div id="loanOptionsList" style="display:none;">
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 200</span><strong>40 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="requestLoanCard(200, 40)">طلب</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 300</span><strong>80 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="requestLoanCard(300, 80)">طلب</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 500</span><strong>120 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="requestLoanCard(500, 120)">طلب</button>
+            </div>
+          </div>
+          <div id="loanIssuedResult" class="issued-card-box" style="display:none;"></div>
+        </div>
+
+        <!-- 3. استبدال كروت -->
+        <div id="tab-redeem" class="points-tab-panel" style="display:none;">
+          <h4>استبدال كروت بالنقاط</h4>
+          <div id="redeemOptionsList">
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 200</span><strong>40 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(200, 40)">شراء</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 300</span><strong>80 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(300, 80)">شراء</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 500</span><strong>120 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(500, 120)">شراء</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 1000</span><strong>240 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(1000, 240)">شراء</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 2000</span><strong>400 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(2000, 400)">شراء</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 3000</span><strong>700 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(3000, 700)">شراء</button>
+            </div>
+            <div class="tier-action-card">
+              <div class="tier-row"><span>كرت 5000</span><strong>1000 نقطة</strong></div>
+              <button type="button" class="btn-primary" onclick="redeemPointsCard(5000, 1000)">شراء</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. الكروت المحفظة -->
+        <div id="tab-wallet" class="points-tab-panel" style="display:none;">
+          <h4>الكروت المحفظة</h4>
+          <div id="walletCardsList"></div>
+        </div>
+      </div>
+    </section>
+
 
 
     <!-- قسم الباقات (مخفي افتراضياً) -->
