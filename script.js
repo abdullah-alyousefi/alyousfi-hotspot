@@ -19,7 +19,8 @@ function defaultState() {
     hasRedeemed150Before: false,
     debtPoints: 0,
     activeLoan: null,
-    wallet: []
+    wallet: [],
+    usedCards: []
   };
 }
 
@@ -192,7 +193,16 @@ function collectPointsFromCard() {
     return showNotice("يرجى إدخال رقم الكرت أولاً.", "error");
   }
 
+  if (!Array.isArray(state.usedCards)) {
+    state.usedCards = [];
+  }
+
+  if (state.usedCards.includes(code)) {
+    return showNotice("تم احتساب نقاط هذا الكرت مسبقًا ولا يمكن استخدامه مرة أخرى.", "error");
+  }
+
   let earned = COLLECT_POINTS_MAP[tier] || 0;
+  state.usedCards.push(code);
   document.getElementById("collectCardCode").value = "";
 
   if (state.debtPoints > 0) {
