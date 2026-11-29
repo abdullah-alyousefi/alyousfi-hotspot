@@ -1,247 +1,163 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google" content="notranslate">
-  <title>اليوسفي نت — تسجيل الدخول</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اليوسفي نت — تسجيل الدخول والنقاط</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="login-card">
-    <header class="brand-header">
-      <div class="brand-icon">📡</div>
-      <h1>اليوسفي نت</h1>
-      <p class="subtitle">إنترنت فائق السرعة واستقرار دائم</p>
-    </header>
+  <div class="page-wrap">
+    <div class="card-box">
+      <h1 class="brand-title">شبكة اليوسفي نت</h1>
+      <p class="brand-sub">أهلاً بك • كروت متنوعة وأسعار مناسبة للجميع</p>
 
-    <div class="welcome-box">
-      أهلاً بكم في شبكة اليوسفي نت • كروت متنوعة وأسعار مناسبة للجميع
-    </div>
+      <form action="$(link-login-only)" method="post" onsubmit="return handleCardLogin()">
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+        <input type="hidden" id="hiddenPassword" name="password" value="" />
 
-    $(if error)
-      <div class="error-box">⚠️ $(error)</div>
-    $(endif)
-
-    <form name="login" action="$(link-login-only)" method="post" onsubmit="return handleCardLogin()">
-      <input type="hidden" name="dst" value="$(link-orig)">
-      <input type="hidden" name="popup" value="true">
-      <input type="hidden" name="password" id="hiddenPassword" value="">
-
-      <div class="input-group">
         <label for="cardInput">أدخل رقم الكرت</label>
-        <input
-          type="text"
-          id="cardInput"
-          name="username"
-          placeholder="اكتب رقم الكرت هنا..."
-          autocomplete="username"
-          required
-        >
-      </div>
+        <input id="cardInput" name="username" type="text" placeholder="اكتب رقم الكرت هنا..." required />
 
-      <div class="options-row">
-        <label class="remember-label">
-          <input type="checkbox" id="rememberCard" checked>
+        <label class="check-row">
+          <input id="rememberCard" type="checkbox" checked />
           <span>حفظ رقم الكرت</span>
         </label>
+
+        <button type="submit" class="btn-primary">تسجيل الدخول</button>
+      </form>
+
+      <div style="margin-top:12px;">
+        <div class="grid-2">
+          <button type="button" class="btn-secondary" onclick="togglePointsSection()">★ قسم النقاط</button>
+          <button type="button" class="btn-secondary" onclick="togglePackages()">▤ أسعار الكروت</button>
+        </div>
+        <a href="https://wa.me/967770000000" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button type="button" class="btn-secondary">واتساب الدعم</button>
+        </a>
       </div>
 
-      <button type="submit" class="btn-primary">تسجيل الدخول</button>
-    </form>
-
-        <!-- أزرار الخدمات السريعة -->
-    <div class="quick-actions">
-      <button type="button" class="btn-secondary" onclick="togglePackages()">💳 أسعار الكروت</button>
-      <button type="button" class="btn-secondary" onclick="togglePointsSection()">⭐ قسم النقاط</button>
-      <a href="https://wa.me/967739806040" target="_blank" class="btn-secondary">💬 واتساب الدعم</a>
+      <div id="packagesBox" style="display:none; margin-top:10px;">
+        <div class="redeem-item">فئة 200 — باقة اقتصادية</div>
+        <div class="redeem-item">فئة 300 — باقة يومية</div>
+        <div class="redeem-item">فئة 500 — باقة متوسطة</div>
+        <div class="redeem-item">فئة 1000 — باقة موسّعة</div>
+        <div class="redeem-item">فئة 2000 — باقة أسبوعية</div>
+        <div class="redeem-item">فئة 3000 — باقة كبيرة</div>
+        <div class="redeem-item">فئة 5000 — باقة مفتوحة/كبرى</div>
+      </div>
     </div>
 
-    <!-- قسم النقاط -->
-    <section class="points-section" id="pointsSection" style="display:none;">
+    <div id="pointsSection" class="points-box" style="display:none;">
       <div id="pointsNotice" class="points-notice" style="display:none;"></div>
 
-      <!-- حالة غير المسجل -->
       <div id="notRegisteredView">
-        <p class="points-status-text">أنت لست مسجلاً في قسم النقاط</p>
-        <button type="button" class="btn-primary" onclick="openLoginForm()">اضغط للتسجيل</button>
+        <p class="brand-sub">للاستفادة من نظام النقاط والسلف والكروت المحفظة، سجل دخولك أو أنشئ حسابًا.</p>
+        <button type="button" class="btn-primary" style="margin-bottom:8px;" onclick="openLoginForm()">تسجيل الدخول للنقاط</button>
+        <button type="button" class="btn-secondary" onclick="showNewAccountView()">إنشاء حساب جديد</button>
       </div>
 
-      <!-- نموذج تسجيل دخول من لديه حساب -->
       <div id="existingUserView" style="display:none;">
-        <h4>تسجيل الدخول إلى قسم النقاط</h4>
-        <div class="input-group">
-          <label for="loginName">الاسم</label>
-          <input type="text" id="loginName" placeholder="أدخل اسمك">
-        </div>
-        <div class="input-group">
-          <label for="loginPhone">رقم الجوال</label>
-          <input type="tel" id="loginPhone" placeholder="أدخل رقم الجوال">
-        </div>
-        <button type="button" class="btn-primary" onclick="sendOtpCode()">متابعة</button>
-        <button type="button" class="btn-link" onclick="showNewAccountView()">ليس لدي حساب</button>
-      </div>
-            <!-- نموذج إنشاء حساب جديد (4 خانات) -->
-      <div id="newAccountView" style="display:none;">
-        <h4>إنشاء حساب جديد في قسم النقاط</h4>
-        <div class="input-group">
-          <label for="regName">الاسم</label>
-          <input type="text" id="regName" placeholder="أدخل اسمك الكامل">
-        </div>
-        <div class="input-group">
-          <label for="regPhone">رقم الجوال</label>
-          <input type="tel" id="regPhone" placeholder="أدخل رقم الجوال">
-        </div>
-        <div class="input-group">
-          <label for="regPass">كلمة المرور</label>
-          <input type="password" id="regPass" placeholder="اكتب كلمة المرور">
-        </div>
-        <div class="input-group">
-          <label for="regPassConfirm">تأكيد كلمة المرور</label>
-          <input type="password" id="regPassConfirm" placeholder="أعد كتابة كلمة المرور">
-        </div>
-        <button type="button" class="btn-primary" onclick="sendOtpCode(true)">متابعة</button>
-        <button type="button" class="btn-link" onclick="openLoginForm()">لدي حساب بالفعل</button>
+        <label for="loginName">الاسم</label>
+        <input id="loginName" type="text" placeholder="أدخل اسمك" />
+        <label for="loginPhone">رقم الجوال</label>
+        <input id="loginPhone" type="tel" placeholder="مثال: 77xxxxxxx" />
+        <button type="button" class="btn-primary" onclick="sendOtpCode(false)">إرسال رمز التحقق</button>
       </div>
 
-      <!-- شاشة إدخال رمز التحقق -->
+      <div id="newAccountView" style="display:none;">
+        <label for="regName">الاسم الكامل</label>
+        <input id="regName" type="text" placeholder="أدخل اسمك" />
+        <label for="regPhone">رقم الجوال</label>
+        <input id="regPhone" type="tel" placeholder="مثال: 77xxxxxxx" />
+        <label for="regPass">كلمة المرور</label>
+        <input id="regPass" type="password" placeholder="اختر كلمة مرور" />
+        <label for="regPassConfirm">تأكيد كلمة المرور</label>
+        <input id="regPassConfirm" type="password" placeholder="أعد إدخال كلمة المرور" />
+        <button type="button" class="btn-primary" onclick="sendOtpCode(true)">إرسال رمز التحقق</button>
+      </div>
+
       <div id="otpView" style="display:none;">
-        <p class="otp-info">لقد قمنا بإرسال إليك رمز، تفقد قسم الرسائل النصية أو واتساب</p>
-        <div class="input-group">
-          <label for="otpInput">أدخل رمز التحقق</label>
-          <input type="text" id="otpInput" placeholder="أدخل الرمز هنا...">
-        </div>
+        <label for="otpInput">رمز التحقق</label>
+        <input id="otpInput" type="text" placeholder="أدخل الرمز المرسل" />
         <button type="button" class="btn-primary" onclick="verifyOtpCode()">تأكيد الرمز</button>
       </div>
 
-      <!-- لوحة النقاط والأقسام الأربعة بعد التفعيل -->
       <div id="pointsDashboard" style="display:none;">
         <div class="points-balance-bar">
-          <span>نقاطك الحالية: <strong id="userPointsBalance">0</strong> نقطة</span>
-          <span id="userDebtBadge" class="debt-badge" style="display:none;">دين سلف: <strong id="userDebtAmount">0</strong></span>
+          <div>نقاطك الحالية: <strong id="userPointsBalance">0</strong> نقطة</div>
+          <span id="userDebtBadge" class="debt-badge" style="display:none;">دين: <span id="userDebtAmount">0 نقطة</span></span>
         </div>
 
-        <div class="points-tabs">
-          <button type="button" class="btn-secondary" onclick="openPointsTab('collect')">➕ تجميع نقاط</button>
-          <button type="button" class="btn-secondary" onclick="openPointsTab('loan')">🤝 سلفني</button>
-          <button type="button" class="btn-secondary" onclick="openPointsTab('redeem')">🎁 استبدال كروت</button>
-          <button type="button" class="btn-secondary" onclick="openPointsTab('wallet')">👛 الكروت المحفظة</button>
+        <div class="grid-2">
+          <button type="button" class="btn-secondary" onclick="openPointsTab('collect')">+ تجميع نقاط</button>
+          <button type="button" class="btn-secondary" onclick="openPointsTab('loan')">سلفني</button>
+          <button type="button" class="btn-secondary" onclick="openPointsTab('redeem')">استبدال كروت</button>
+          <button type="button" class="btn-secondary" onclick="openPointsTab('wallet')">الكروت المحفظة</button>
         </div>
 
-        <!-- 1. تجميع نقاط -->
-        <div id="tab-collect" class="points-tab-panel" style="display:none;">
-          <h4>تجميع نقاط</h4>
-          <div class="input-group">
-            <label for="collectCardCode">أدخل رقم الكرت</label>
-            <input type="text" id="collectCardCode" placeholder="اكتب رقم الكرت المشحون...">
-          </div>
-          <div class="input-group">
-            <label for="collectCardTier">اختر فئة الكرت</label>
-            <select id="collectCardTier">
-              <option value="200">فئة 200 (10 نقاط)</option>
-              <option value="300">فئة 300 (20 نقطة)</option>
-              <option value="500">فئة 500 (30 نقطة)</option>
-              <option value="1000">فئة 1000 (40 نقطة)</option>
-              <option value="2000">فئة 2000 (50 نقطة)</option>
-              <option value="3000">فئة 3000 (60 نقطة)</option>
-              <option value="5000">فئة 5000 (70 نقطة)</option>
-            </select>
-          </div>
+        <div id="tab-collect">
+          <label for="collectCardCode">أدخل رقم الكرت لتجميع نقاطه تلقائيًا</label>
+          <input id="collectCardCode" type="text" placeholder="مثال: 205541 أو 500119" />
           <button type="button" class="btn-primary" onclick="collectPointsFromCard()">احتساب النقاط</button>
         </div>
 
-        <!-- 2. سلفني -->
-        <div id="tab-loan" class="points-tab-panel" style="display:none;">
-          <h4>سلفني كرت</h4>
+        <div id="tab-loan" style="display:none;">
           <div id="loanStatusMessage" class="points-info-msg"></div>
           <div id="loanOptionsList" style="display:none;">
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 200</span><strong>40 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="requestLoanCard(200, 40)">طلب</button>
+            <div class="redeem-item">
+              <div>كرت 200 — تكلفة السلف: <strong>40 نقطة</strong></div>
+              <div class="card-code-row"><button type="button" class="btn-copy" onclick="requestLoanCard(200, 40)">طلب سلف</button></div>
             </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 300</span><strong>80 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="requestLoanCard(300, 80)">طلب</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 500</span><strong>120 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="requestLoanCard(500, 120)">طلب</button>
+            <div class="redeem-item">
+              <div>كرت 500 — تكلفة السلف: <strong>120 نقطة</strong></div>
+              <div class="card-code-row"><button type="button" class="btn-copy" onclick="requestLoanCard(500, 120)">طلب سلف</button></div>
             </div>
           </div>
-          <div id="loanIssuedResult" class="issued-card-box" style="display:none;"></div>
+          <div id="loanIssuedResult" class="wallet-card-item" style="display:none;"></div>
         </div>
 
-        <!-- 3. استبدال كروت -->
-        <div id="tab-redeem" class="points-tab-panel" style="display:none;">
-          <h4>استبدال كروت بالنقاط</h4>
-          <div id="redeemOptionsList">
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 200</span><strong>40 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(200, 40)">شراء</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 300</span><strong>80 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(300, 80)">شراء</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 500</span><strong>120 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(500, 120)">شراء</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 1000</span><strong>240 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(1000, 240)">شراء</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 2000</span><strong>400 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(2000, 400)">شراء</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 3000</span><strong>700 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(3000, 700)">شراء</button>
-            </div>
-            <div class="tier-action-card">
-              <div class="tier-row"><span>كرت 5000</span><strong>1000 نقطة</strong></div>
-              <button type="button" class="btn-primary" onclick="redeemPointsCard(5000, 1000)">شراء</button>
-            </div>
+        <div id="tab-redeem" style="display:none;">
+          <div class="redeem-item">
+            <div>كرت 200 — <strong>40 نقطة</strong></div>
+            <div class="card-code-row"><button type="button" class="btn-copy" onclick="redeemPointsCard(200, 40)">شراء</button></div>
+          </div>
+          <div class="redeem-item">
+            <div>كرت 300 — <strong>80 نقطة</strong></div>
+            <div class="card-code-row"><button type="button" class="btn-copy" onclick="redeemPointsCard(300, 80)">شراء</button></div>
+          </div>
+          <div class="redeem-item">
+            <div>كرت 500 — <strong>120 نقطة</strong></div>
+            <div class="card-code-row"><button type="button" class="btn-copy" onclick="redeemPointsCard(500, 120)">شراء</button></div>
+          </div>
+          <div class="redeem-item">
+            <div>كرت 1000 — <strong>240 نقطة</strong></div>
+            <div class="card-code-row"><button type="button" class="btn-copy" onclick="redeemPointsCard(1000, 240)">شراء</button></div>
           </div>
         </div>
 
-        <!-- 4. الكروت المحفظة -->
-        <div id="tab-wallet" class="points-tab-panel" style="display:none;">
-          <h4>الكروت المحفظة</h4>
+        <div id="tab-wallet" style="display:none;">
           <div id="walletCardsList"></div>
         </div>
       </div>
-    </section>
+    </div>
 
+    <div class="footer-note">جميع الحقوق محفوظة © شبكة اليوسفي نت</div>
+  </div>
 
-
-    <!-- قسم الباقات (مخفي افتراضياً) -->
-    <section class="packages-box" id="packagesBox" style="display:none;">
-      <h3>باقات وكروت اليوسفي نت</h3>
-
-      <p class="pkg-group-title">كروت سريعة</p>
-      <ul>
-        <li><span>900 ميجا</span><strong>200</strong></li>
-        <li><span>1.75 جيجا</span><strong>300</strong></li>
-        <li><span>2 جيجا</span><strong>500</strong></li>
-      </ul>
-
-      <p class="pkg-group-title">باقات كبيرة</p>
-      <ul>
-        <li><span>4 جيجا</span><strong>1000</strong></li>
-        <li><span>8 جيجا</span><strong>2000</strong></li>
-        <li><span>12 جيجا</span><strong>3000</strong></li>
-        <li><span>20 جيجا</span><strong>5000</strong></li>
-      </ul>
-    </section>
-
-    <!-- تذييل الصفحة -->
-    <footer class="footer">
-      <p>جميع الحقوق محفوظة © شبكة اليوسفي نت</p>
-    </footer>
-  </main>
+  <!-- نافذة الكرت المشتَرى في منتصف الصفحة -->
+  <div id="redeemModal" class="card-modal-backdrop" style="display:none;">
+    <div class="card-modal-box">
+      <button type="button" class="card-modal-close" onclick="closeRedeemModal()" aria-label="إغلاق">✕</button>
+      <div id="redeemModalTitle" style="font-weight:bold; margin-bottom:6px;">تم شراء الكرت بنجاح</div>
+      <div id="redeemModalTier" style="font-size:14px; color:#cbd5e1;"></div>
+      <div id="redeemModalCode" class="card-modal-code"></div>
+      <button type="button" class="btn-copy" onclick="copyRedeemModalCode()">نسخ رقم الكرت</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
 </html>
+
