@@ -1,4 +1,4 @@
-const STORAGE_KEY = "alyousfi_points_state_v1";
+const STORAGE_KEY = "alyousfi_points_state_v2";
 
 const COLLECT_POINTS_MAP = {
   200: 10,
@@ -9,6 +9,16 @@ const COLLECT_POINTS_MAP = {
   3000: 60,
   5000: 70
 };
+
+const TIER_PREFIX_RULES = [
+  { prefix: "500", tier: 5000 },
+  { prefix: "300", tier: 3000 },
+  { prefix: "200", tier: 2000 },
+  { prefix: "100", tier: 1000 },
+  { prefix: "50", tier: 500 },
+  { prefix: "30", tier: 300 },
+  { prefix: "20", tier: 200 }
+];
 
 function defaultState() {
   return {
@@ -33,8 +43,8 @@ function loadState() {
   }
 }
 
-function saveState(state) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+function saveState(nextState) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
 }
 
 let state = loadState();
@@ -98,36 +108,45 @@ function hideAllSubViews() {
 function renderPointsUI() {
   hideAllSubViews();
   if (state.pendingOtp) {
-    document.getElementById("otpView").style.display = "block";
+    const otpEl = document.getElementById("otpView");
+    if (otpEl) otpEl.style.display = "block";
     return;
   }
   if (!state.registered) {
-    document.getElementById("notRegisteredView").style.display = "block";
+    const notRegEl = document.getElementById("notRegisteredView");
+    if (notRegEl) notRegEl.style.display = "block";
     return;
   }
-  document.getElementById("pointsDashboard").style.display = "block";
-  document.getElementById("userPointsBalance").textContent = state.points;
+  const dashEl = document.getElementById("pointsDashboard");
+  if (dashEl) dashEl.style.display = "block";
+
+  const balEl = document.getElementById("userPointsBalance");
+  if (balEl) balEl.textContent = state.points;
 
   const debtBadge = document.getElementById("userDebtBadge");
   const debtAmount = document.getElementById("userDebtAmount");
-  if (state.debtPoints > 0) {
-    debtBadge.style.display = "inline-block";
-    debtAmount.textContent = state.debtPoints + " نقطة";
-  } else {
-    debtBadge.style.display = "none";
+  if (debtBadge && debtAmount) {
+    if (state.debtPoints > 0) {
+      debtBadge.style.display = "inline-block";
+      debtAmount.textContent = state.debtPoints + " نقطة";
+    } else {
+      debtBadge.style.display = "none";
+    }
   }
 }
 
 function openLoginForm() {
   hideNotice();
   hideAllSubViews();
-  document.getElementById("existingUserView").style.display = "block";
+  const el = document.getElementById("existingUserView");
+  if (el) el.style.display = "block";
 }
 
 function showNewAccountView() {
   hideNotice();
   hideAllSubViews();
-  document.getElementById("newAccountView").style.display = "block";
+  const el = document.getElementById("newAccountView");
+  if (el) el.style.display = "block";
 }
 
 function sendOtpCode(isNew = false) {
@@ -162,13 +181,14 @@ function sendOtpCode(isNew = false) {
 }
 
 function verifyOtpCode() {
-  const input = document.getElementById("otpInput").value.trim();
+  const inputEl = document.getElementById("otpInput");
+  const input = inputEl ? inputEl.value.trim() : "";
   if (!input) {
     return showNotice("يرجى إدخال رمز التحقق أولاً.", "error");
   }
   state.pendingOtp = null;
   state.registered = true;
-  document.getElementById("otpInput").value = "";
+  if (inputEl) inputEl.value = "";
   saveState(state);
   renderPointsUI();
   openPointsTab("collect");
@@ -186,9 +206,21 @@ function openPointsTab(tabName) {
   if (tabName === "wallet") renderWalletTab();
 }
 
+function detectCardTierAndPoints(code) {
+  for (const rule of TIER_PREFIX_RULES) {
+    if (code.startsWith(rule.prefix)) {
+      return {
+        tier: rule.tier,
+        points: COLLECT_POINTS_MAP[rule.tier] || 0
+      };
+    }
+  }
+  return null;
+}
+
 function collectPointsFromCard() {
-  const code = document.getElementById("collectCardCode").value.trim();
-  const tier = Number(document.getElementById("collectCardTier").value);
+  const codeEl = document.getElementById("collectCardCode");
+  const code = codeEl ? codeEl.value.trim() : "";
   if (!code) {
     return showNotice("يرجى إدخال رقم الكرت أولاً.", "error");
   }
@@ -201,9 +233,14 @@ function collectPointsFromCard() {
     return showNotice("تم احتساب نقاط هذا الكرت مسبقًا ولا يمكن استخدامه مرة أخرى.", "error");
   }
 
-  let earned = COLLECT_POINTS_MAP[tier] || 0;
+  const detected = detectCardTierAndPoints(code);
+  if (!detected) {
+    return showNotice("رقم الكرت غير مطابق لأي فئة معروفة.", "error");
+  }
+
+  const earned = detected.points;
   state.usedCards.push(code);
-  document.getElementById("collectCardCode").value = "";
+  if (codeEl) codeEl.value = "";
 
   if (state.debtPoints > 0) {
     if (earned >= state.debtPoints) {
@@ -226,14 +263,15 @@ function collectPointsFromCard() {
   state.points += earned;
   saveState(state);
   renderPointsUI();
-  showNotice("تمت إضافة " + earned + " نقطة إلى رصيدك بنجاح.", "success");
+  showNotice("تم التعرّف على فئة " + detected.tier + " وإضافة " + earned + " نقطة إلى رصيدك بنجاح.", "success");
 }
 
 function renderLoanTab() {
   const msgEl = document.getElementById("loanStatusMessage");
   const listEl = document.getElementById("loanOptionsList");
   const resEl = document.getElementById("loanIssuedResult");
-  resEl.style.display = "none";
+  if (resEl) resEl.style.display = "none";
+  if (!msgEl || !listEl) return;
 
   if (!state.hasRedeemed150Before && state.points < 150) {
     listEl.style.display = "none";
@@ -289,11 +327,13 @@ function requestLoanCard(tier, costPoints) {
   renderLoanTab();
 
   const resEl = document.getElementById("loanIssuedResult");
-  resEl.style.display = "block";
-  resEl.innerHTML =
-    "<div>تم طلب الكرت — فئة الكرت: <strong>" + tier + "</strong></div>" +
-    '<div class="card-code-row"><span>رقم الكرت: <strong id="loanCodeVal">' + cardCode + "</strong></span>" +
-    '<button type="button" class="btn-copy" onclick="copyText(\'' + cardCode + '\')">نسخ</button></div>';
+  if (resEl) {
+    resEl.style.display = "block";
+    resEl.innerHTML =
+      "<div>تم طلب الكرت — فئة الكرت: <strong>" + tier + "</strong></div>" +
+      '<div class="card-code-row"><span>رقم الكرت: <strong>' + cardCode + "</strong></span>" +
+      '<button type="button" class="btn-copy" onclick="copyText(\'' + cardCode + '\')">نسخ</button></div>';
+  }
 }
 
 function redeemPointsCard(tier, costPoints) {
@@ -317,7 +357,29 @@ function redeemPointsCard(tier, costPoints) {
 
   saveState(state);
   renderPointsUI();
-  showNotice("تم شراء كرت فئة " + tier + " بنجاح وإضافته إلى الكروت المحفظة.", "success");
+  openRedeemModal(tier, cardCode);
+}
+
+function openRedeemModal(tier, code) {
+  const modal = document.getElementById("redeemModal");
+  const tierEl = document.getElementById("redeemModalTier");
+  const codeEl = document.getElementById("redeemModalCode");
+  if (!modal || !tierEl || !codeEl) return;
+  tierEl.textContent = "الفئة: " + tier;
+  codeEl.textContent = code;
+  modal.style.display = "flex";
+}
+
+function closeRedeemModal() {
+  const modal = document.getElementById("redeemModal");
+  if (modal) modal.style.display = "none";
+}
+
+function copyRedeemModalCode() {
+  const codeEl = document.getElementById("redeemModalCode");
+  if (codeEl && codeEl.textContent.trim()) {
+    copyText(codeEl.textContent.trim());
+  }
 }
 
 function renderWalletTab() {
